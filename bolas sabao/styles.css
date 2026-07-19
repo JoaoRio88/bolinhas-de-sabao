@@ -1,0 +1,572 @@
+/* Importar fonte divertida */
+@import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Arial', sans-serif;
+    background-color: #87CEEB;
+}
+
+/* Adicionar novas animações */
+.bubble-explosion {
+    position: absolute;
+    pointer-events: none;
+}
+
+.bubble-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: particle-burst 0.5s ease-out;
+}
+
+@keyframes particle-burst {
+    0% { 
+        transform: scale(1) translate(0, 0);
+        opacity: 1;
+    }
+    70% {
+        opacity: 0.7;
+    }
+    100% { 
+        transform: scale(2) translate(
+            calc(var(--x, 0) * 50px), 
+            calc(var(--y, 0) * 50px)
+        );
+        opacity: 0;
+    }
+}
+
+.bubble-particle:nth-child(1) { 
+    --x: 1; 
+    --y: 0; 
+}
+.bubble-particle:nth-child(2) { 
+    --x: -1; 
+    --y: 0; 
+}
+.bubble-particle:nth-child(3) { 
+    --x: 0; 
+    --y: 1; 
+}
+.bubble-particle:nth-child(4) { 
+    --x: 0; 
+    --y: -1; 
+}
+.bubble-particle:nth-child(5) { 
+    --x: 0.7; 
+    --y: 0.7; 
+}
+.bubble-particle:nth-child(6) { 
+    --x: -0.7; 
+    --y: -0.7; 
+}
+.bubble-particle:nth-child(7) { 
+    --x: 0.7; 
+    --y: -0.7; 
+}
+.bubble-particle:nth-child(8) { 
+    --x: -0.7; 
+    --y: 0.7; 
+}
+.bubble-particle:nth-child(9), 
+.bubble-particle:nth-child(10) { 
+    --x: 0; 
+    --y: 0; 
+    transform: scale(1.5);
+}
+
+.soap-explosion {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    animation: soap-burst 0.5s ease-out;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+#menu-screen {
+    flex-direction: column;
+    background: linear-gradient(135deg, #87CEEB, #4ECDC4);
+    color: white;
+    text-align: center;
+    padding-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+#menu-screen h1 {
+    font-family: 'Chewy', cursive;
+    font-size: 4rem;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+    transform: rotate(-5deg);
+    transition: transform 0.3s ease;
+}
+
+#menu-screen h1:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+.difficulty-select {
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.difficulty-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.difficulty-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transform: scale(1);
+}
+
+.difficulty-btn:hover, .difficulty-btn.selected {
+    background-color: #4ECDC4;
+    transform: scale(1.1);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.2);
+}
+
+.player-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+#player-name {
+    padding: 10px;
+    width: 300px;
+    font-size: 1.2rem;
+    text-align: center;
+    border-radius: 30px; /* Added border-radius to match buttons */
+    border: 2px solid #FF6B6B; /* Optional: add a border to match game style */
+    transition: all 0.3s ease;
+}
+
+#player-name:focus {
+    outline: none;
+    border-color: #4ECDC4;
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.3);
+}
+
+#start-game, #restart-btn, #back-menu-btn {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: #45B7D1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#game-screen {
+    padding-bottom: 40px;
+}
+
+#game-container {
+    width: 800px;
+    height: 600px;
+    background-color: white;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+    display: flex;
+}
+
+.game-container {   /*novo*/
+    width: 100%;
+    height: 400px;
+    background-color: #87CEEB;
+    position: relative;
+    overflow: hidden;
+}
+/* Enhanced Game Header Styles */
+#game-container {
+    display: flex;
+    flex-direction: column;
+}
+
+#game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #4ECDC4, #45B7D1);
+    color: white;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: 40px; /* Reduced height */
+    box-sizing: border-box;
+}
+
+#game-header > div {
+    display: flex;
+    align-items: center;
+    font-family: 'Chewy', cursive;
+    font-size: 1rem; /* Slightly smaller font */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+#game-header > div span {
+    margin-left: 8px;
+    font-weight: bold;
+    background-color: rgba(255,255,255,0.2);
+    padding: 3px 8px;
+    border-radius: 12px;
+    min-width: 60px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+#sound-control {
+    background: none;
+    border: none;
+}
+
+#sound-toggle {
+    background-color: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+#sound-toggle:hover {
+    background-color: rgba(255,255,255,0.3);
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.bubble.pop-animation {
+    animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(0); }
+}
+
+#power-ups {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.powerup {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 10px;
+    border-radius: 10px; /* Aumentar o arredondamento para um visual mais amigável */
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s; /* Transições suaves */
+    box-shadow: 0 0 10px rgba(2, 99, 235, 0.68); /* Efeito de brilho */
+}
+
+.powerup:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 20px rgba(57, 152, 247); /* Aumentar o brilho ao passar o mouse */
+}
+
+.powerup:active {
+    transform: scale(0.95); /* Efeito de clique */
+    transition: transform 0.1s ease; /* Transição suave */
+}
+
+.powerup.clicked {
+    animation: pulse 0.5s; /* Animação de pulsar mais longa */
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(1, 13, 178, 0.5);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgb(57, 152, 247);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(1, 13, 178, 0.5);
+    }
+}
+#power-up-message {
+    display: none; /* Inicialmente oculto */
+    position: absolute; /* Para posicionar ao lado dos botões */
+    left: calc(100% + 15px); /* Aumentar a distância do botão, ajuste conforme necessário */
+    top: 50%; /* Centralizar verticalmente em relação aos botões */
+    transform: translateY(-50%); /* Ajustar para o centro */
+    text-align: center;
+    margin: 0; /* Remover margens para evitar excesso de espaço */
+    font-size: 1rem; /* Diminuir o tamanho da fonte */
+    font-weight: bold;
+    color: #ffffff; /* Cor da mensagem */
+    background-color: rgba(0, 153, 255, 0.8); /* Fundo para destaque */
+    padding: 5px 10px; /* Ajustar o padding para ser menor */
+    border-radius: 5px; /* Bordas arredondadas */
+    z-index: 20; /* Garantir que fique acima de outros elementos */
+    animation: fadeIn 0.5s; /* Animação de entrada */
+    display: inline-block; /* Ajustar para que o comprimento se baseie no texto */
+    white-space: nowrap; /* Impedir quebra de linha */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background-color: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    z-index: 10;
+    display: none;
+}
+
+#game-over-high-scores {
+    margin-top: 20px;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.high-scores-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#clear-scores-btn {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    background-color: #FF6B6B;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#clear-scores-btn:hover {
+    background-color: #ee5253;
+}
+
+#game-over-scores-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#game-over-scores-table th, 
+#game-over-scores-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+    color: black;
+}
+
+#game-over-scores-table th {
+    background-color: rgba(0,0,0,0.1);
+}
+
+/* Estilos de botão melhorados e mais divertidos */
+#start-game, #restart-btn, #back-menu-btn {
+    position: relative;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-family: 'Chewy', cursive;
+    color: white;
+    background-color: #FF6B6B;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Efeito de brilho */
+#start-game::before, 
+#restart-btn::before, 
+#back-menu-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        0deg, 
+        transparent, 
+        rgba(255,255,255,0.3), 
+        transparent
+    );
+    transform: rotate(60deg);
+    transition: all 0.5s;
+}
+
+#start-game:hover::before, 
+#restart-btn:hover::before, 
+#back-menu-btn:hover::before {
+    transform: rotate(60deg) translate(100%, 0);
+}
+
+/* Efeitos de hover */
+#start-game:hover, 
+#restart-btn:hover, 
+#back-menu-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+    background-color: #4ECDC4;
+}
+
+/* Animação de pulsação suave */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#start-game:active, 
+#restart-btn:active, 
+#back-menu-btn:active {
+    animation: pulse 0.3s;
+    background-color: #45B7D1;
+}
+
+/* Variações de cores */
+#start-game {
+    background-color: #FF6B6B;
+}
+
+#restart-btn {
+    background-color: #4ECDC4;
+}
+
+#back-menu-btn {
+    background-color: #45B7D1;
+}
+
+/* Adicionar pequenos ícones */
+#start-game::after {
+    content: '🎮';
+    margin-left: 10px;
+    font-size: 1.2rem;
+}
+
+#restart-btn::after {
+    content: '🔁';
+    margin-left: 10px;
+    font-size: 1.2rem;
+}
+
+#back-menu-btn::after {
+    content: '🏠';
+    margin-left: 10px;
+    font-size: 1.2rem;
+}
+
+#page-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0,0,0,0.1);
+    color: #333;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8rem;
+    z-index: 1000;
+}
+
+/* Novas animações de fundo */
+@keyframes float-bubble {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(360deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.background-bubble {
+    position: absolute;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: float-bubble 4s infinite ease-in-out;
+    z-index: 1;
+}
+
+.bubble-icon {
+    position: absolute;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.3);
+    z-index: 1;
+    user-select: none;
+}
